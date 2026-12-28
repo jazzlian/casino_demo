@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/support#notices">공지사항으로</a><h1>{{ n.title }}</h1><p>{{ n.published|date_ko }}</p></div>
+<div class="prose"><p>{{ body }}</p></div>
+{% endblock %}

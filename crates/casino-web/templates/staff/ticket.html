@@ -1,0 +1,8 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/tito">티켓으로</a><h1>{{ t.pretty() }}</h1></div>
+<div class="review"><div class="stack-lg"><section><dl class="facts"><div><dt>금액</dt><dd><strong>{{ t.amount|won }}</strong></dd></div><div><dt>상태</dt><dd><span class="tag {{ t.tone() }}">{{ t.status_name }}</span></dd></div><div><dt>발권</dt><dd>{{ t.property_name }} {{ t.machine_no }}, {{ t.issued_at|time }}</dd></div><div><dt>유효일</dt><dd>{{ t.valid_until|date }}</dd></div><div class="full"><dt>회수</dt><dd>{% if let Some(r) = t.redeem_name %}{{ r }}, {{ t.redeemed_at|time_opt }}{% else %}아직 회수하지 않음{% endif %}</dd></div></dl></section>
+<section>{% let grid = events %}{% include "grid.html" %}</section></div>
+<aside>{% if may_pay %}<form class="panel" method="post" action="/staff/cage/ticket"><h2>지급</h2><input type="hidden" name="p" value="{{ t.property_code }}"><input type="hidden" name="no" value="{{ t.validation_no }}"><p class="small">티켓 실물을 받고 번호가 같은지 확인한 뒤 지급합니다.</p><button class="btn" data-confirm="{{ t.amount|won }}을 지급할까요?">{{ t.amount|won }} 지급</button></form>{% endif %}
+{% if may_void %}<form class="panel" method="post" action="/staff/tito/{{ t.validation_no }}/void"><h2>무효 처리</h2><label for="reason">사유</label><input type="text" id="reason" name="reason" maxlength="200" placeholder="인쇄 불량으로 다시 발권" required><button class="btn danger" data-confirm="티켓을 무효로 돌릴까요? 되살릴 수 없습니다.">무효로 돌리기</button></form>{% endif %}</aside></div>
+{% endblock %}

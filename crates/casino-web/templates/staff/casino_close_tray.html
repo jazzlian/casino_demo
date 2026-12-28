@@ -1,0 +1,12 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close/{{ t.property_code }}/tables">테이블 목록으로</a><h1>{{ t.table_no }} 칩스 마감</h1><p>{{ t.game_name }}. 트레이에 남은 칩스를 액면별로 세어 수량을 적습니다.</p></div>
+<div class="review"><form method="post" action="/staff/casino-close/{{ t.property_code }}/tables/{{ t.table_id }}">
+<table class="tray" data-tray="0"><thead><tr><th scope="col">액면</th><th scope="col" class="num">수량(개)</th><th scope="col" class="num">금액</th></tr></thead><tbody>
+{% for f in faces %}<tr><th scope="row"><label for="q_{{ f.code }}"><span class="chip c{{ loop.index }}"></span>{{ f.label }}</label></th><td class="num"><input type="number" id="q_{{ f.code }}" name="q_{{ f.code }}" min="0" max="1000000" step="1" value="{% if let Some(n) = f.quantity %}{{ n }}{% endif %}" data-face="{{ f.face }}"></td><td class="num" data-amount></td></tr>{% endfor %}
+<tr class="total"><th scope="row">합계</th><td></td><td class="num" data-total></td></tr></tbody></table>
+<div class="actions"><button class="btn">칩스 마감</button><a class="btn quiet" href="?sample=1">모의 값 채우기</a></div></form>
+<aside class="stack"><div class="panel"><h2>오늘 칩스 흐름</h2><dl class="facts single"><div><dt>개시</dt><dd class="num">{{ t.opening|won }}</dd></div><div><dt>필</dt><dd class="num">{{ t.fill|won }}</dd></div><div><dt>회수</dt><dd class="num">{{ t.credit|won }}</dd></div></dl></div>
+{% if let Some(n) = t.closing %}<div class="panel"><h2>저장한 값</h2><dl class="facts single"><div><dt>마감칩스</dt><dd class="num">{{ n|won }}</dd></div><div><dt>기록대로라면</dt><dd class="num">{{ t.theory|won }}</dd></div></dl></div>
+{% else if filled %}<p class="note">모의 값을 채웠습니다. 수량을 바꾸면 그만큼 이 테이블의 매출이 달라집니다.</p>{% else %}<p class="note">예상 금액은 저장한 뒤에 보여 줍니다. 미리 알면 실제로 세지 않고 맞춰 적을 수 있기 때문입니다.</p>{% endif %}</aside></div>
+{% endblock %}

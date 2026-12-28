@@ -1,0 +1,12 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>케이지</h1><p>고객을 찾아 환전, 칩스, 크레딧을 처리합니다. 티켓은 번호만으로 지급합니다.</p></div>
+{% if let Some(why) = refused %}<p class="note bad mb" role="alert"><strong>지급하지 않았습니다.</strong> {{ why }} 거절 기록을 티켓 이력에 남겼습니다.</p>{% endif %}
+{% call m::tabs(tabs, "/staff/cage?p=") %}{% endcall %}
+<div class="halves"><section><h2>고객 찾기</h2><form action="/staff/cage" method="get" class="filters"><input type="hidden" name="p" value="{{ property }}"><label class="visually-hidden" for="q">고객 찾기</label><input type="search" id="q" name="q" value="{{ query }}" placeholder="여권번호, 고객번호, 영문 이름"><button class="btn">찾기</button></form></section>
+<section><h2>티켓 지급</h2><form action="/staff/cage/ticket" method="post" class="filters"><input type="hidden" name="p" value="{{ property }}"><label class="visually-hidden" for="no">검증번호</label><input type="text" id="no" name="no" inputmode="numeric" maxlength="24" placeholder="검증번호 18자리" required><button class="btn" data-confirm="이 티켓을 현금으로 지급할까요?">지급</button></form></section></div>
+{% if let Some(grid) = found %}<section class="mb">{% include "grid.html" %}</section>{% endif %}
+<section><h2>지금 시재</h2><dl class="figures"><div><dt>현금(예상)</dt><dd>{{ position.expected_cash|amount }}</dd></div><div><dt>칩스(예상)</dt><dd>{{ position.expected_chip|amount }}</dd></div><div><dt>오늘 받은 현금</dt><dd>{{ position.cash_in|amount }}</dd></div><div><dt>오늘 준 현금</dt><dd>{{ position.cash_out|amount }}</dd></div></dl><p class="hint spaced">기준시재를 벗어난 현금은 1천만원 단위로 은행에 넣거나 찾은 것으로 계산합니다. 오늘은 {{ position.bank_out|won }}을 넣고 {{ position.bank_in|won }}을 찾았습니다.</p></section>
+<section>{% let grid = rates %}{% include "grid.html" %}</section>
+<section>{% let grid = recent %}{% include "grid.html" %}</section>
+{% endblock %}

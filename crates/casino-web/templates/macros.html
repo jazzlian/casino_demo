@@ -1,0 +1,12 @@
+{%- macro select(fname, choices) -%}
+<select name="{{ fname }}" id="{{ fname }}">{% for o in choices %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.label }}</option>{% endfor %}</select>
+{%- endmacro -%}
+
+{%- macro radios(fname, choices) -%}
+<span class="inline">{% for o in choices %}<label class="pick"><input type="radio" name="{{ fname }}" value="{{ o.value }}"{% if o.selected %} checked{% endif %} required> {{ o.label }}</label>{% endfor %}</span>
+{%- endmacro -%}
+
+{# 사업장을 고르는 탭. 한 사업장만 맡은 직원에게는 나오지 않는다 #}
+{%- macro tabs(list, base) -%}
+{% if list.len() > 1 %}<nav class="views" aria-label="사업장">{% for o in list %}<a href="{{ base }}{{ o.value }}"{% if o.selected %} aria-current="page"{% endif %}>{{ o.label }}</a>{% endfor %}</nav>{% endif %}
+{%- endmacro -%}

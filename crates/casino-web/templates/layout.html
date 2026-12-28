@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if ui.title.is_empty() %}클라우드브로리조트{% else %}{{ ui.title }} | 클라우드브로리조트{% endif %}</title>
+<link rel="icon" href="/static/favicon.svg?v={{ ui.version() }}" type="image/svg+xml">
+<link rel="preload" href="/static/cb-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css?v={{ ui.version() }}">
+<script src="/static/site.js?v={{ ui.version() }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="demo-strip"><div class="wrap">체험용 사이트입니다. 클라우드브로리조트는 실제로 없는 곳이며, 여기서 예약하거나 결제해도 객실이 잡히지 않습니다.</div></div>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><img src="/static/favicon.svg?v={{ ui.version() }}" alt="" width="40" height="23">클라우드브로리조트</a>
+  <nav class="menu" aria-label="주 메뉴">
+    <a href="/rooms"{% if ui.at("rooms") %} aria-current="page"{% endif %}>객실 예약</a>
+    <a href="/facilities"{% if ui.at("facilities") %} aria-current="page"{% endif %}>식음·시설</a>
+    <a href="/membership"{% if ui.at("membership") %} aria-current="page"{% endif %}>멤버십</a>
+    <a href="/casino"{% if ui.at("casino") %} aria-current="page"{% endif %}>카지노 이용 안내</a>
+    <a href="/support"{% if ui.at("support") || ui.at("notices") %} aria-current="page"{% endif %}>고객센터</a>
+  </nav>
+  <div class="account">
+  {% if let Some(c) = ui.customer %}
+    <a href="/my">{{ c.customer_name }}님</a>
+    <form method="post" action="/logout"><button class="link">로그아웃</button></form>
+  {% else %}
+    <a href="/login">로그인</a>
+    <a href="/join">회원가입</a>
+  {% endif %}
+  </div>
+</div></header>
+<main id="main"><div class="wrap">
+{% if let Some(message) = ui.flash %}<p class="flash" role="status">{{ message }}</p>{% endif %}
+{% block body %}{% endblock %}
+</div></main>
+<footer class="site-foot"><div class="wrap">
+  <ul>
+    <li><a href="/support">자주 묻는 질문</a></li>
+    <li><a href="/my/inquiries">1:1 문의</a></li>
+    <li><a href="/casino#limit">출입제한 신청</a></li>
+    <li><a href="/staff">직원 업무화면</a></li>
+  </ul>
+  <p>클라우드브로리조트(가상 회사). 화면에 나오는 고객, 예약, 거래는 모두 만들어 낸 자료입니다. 도박문제 상담은 국번 없이 1336(한국도박문제예방치유원)에서 24시간 받습니다.</p>
+  <p>업무 기준일은 {{ ui.today.format("%Y년 %-m월 %-d일") }}입니다. 실제 날짜와 다를 수 있습니다.</p>
+</div></footer>
+</body>
+</html>

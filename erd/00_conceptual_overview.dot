@@ -1,0 +1,65 @@
+digraph OVERVIEW {
+  graph [rankdir=LR, fontname="Noto Sans CJK KR", fontsize=18, labelloc=t, label=<<B>casino 복합리조트 데모 DB — 주제영역(도메인) 개요</B>>,          splines=true, ranksep=1.6, nodesep=0.5, pad=0.5, bgcolor="white"];
+  node  [shape=plain, fontname="Noto Sans CJK KR", fontsize=10];
+  edge  [fontname="Noto Sans CJK KR", fontsize=9, color="#555555", penwidth=1.2, arrowsize=0.8];
+  common [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#ECEFF1"><TR><TD BGCOLOR="#607D8B"><FONT COLOR="white"><B>공통</B> <FONT POINT-SIZE="8">(common)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">코드그룹</TD></TR><TR><TD ALIGN="LEFT">공통코드</TD></TR><TR><TD ALIGN="LEFT">국가</TD></TR><TR><TD ALIGN="LEFT">영업달력</TD></TR><TR><TD ALIGN="LEFT">시스템사용자</TD></TR><TR><TD ALIGN="LEFT">사용자인증정보</TD></TR><TR><TD ALIGN="LEFT">영업일</TD></TR><TR><TD ALIGN="LEFT">업무파라미터</TD></TR><TR><TD ALIGN="LEFT">배치작업이력</TD></TR></TABLE>> tooltip="공통코드, 국가·통화, 영업달력, 시스템 사용자, 영업일, 업무 기준값, 배치이력"];
+  resort [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E0F2F1"><TR><TD BGCOLOR="#00897B"><FONT COLOR="white"><B>복합리조트</B> <FONT POINT-SIZE="8">(resort)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">법인</TD></TR><TR><TD ALIGN="LEFT">사업장</TD></TR><TR><TD ALIGN="LEFT">부대업장</TD></TR><TR><TD ALIGN="LEFT">인허가</TD></TR><TR><TD ALIGN="LEFT">부대업장매출 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">경영목표</TD></TR></TABLE>> tooltip="IR(복합리조트) 법인·사업장·부대업장, 인허가, 부대업장 매출, 경영목표"];
+  customer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F2FD"><TR><TD BGCOLOR="#1E88E5"><FONT COLOR="white"><B>고객</B> <FONT POINT-SIZE="8">(customer)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">고객</TD></TR><TR><TD ALIGN="LEFT">신분증</TD></TR><TR><TD ALIGN="LEFT">고객동의</TD></TR><TR><TD ALIGN="LEFT">멤버십등급</TD></TR><TR><TD ALIGN="LEFT">멤버십</TD></TR><TR><TD ALIGN="LEFT">포인트원장 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">콤프</TD></TR><TR><TD ALIGN="LEFT">출입제한</TD></TR><TR><TD ALIGN="LEFT">고객응대이력</TD></TR></TABLE>> tooltip="카지노와 호텔이 함께 쓰는 고객, 신분증, 동의, 멤버십·포인트·콤프, 출입제한"];
+  casino [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFEBEE"><TR><TD BGCOLOR="#C62828"><FONT COLOR="white"><B>카지노운영</B> <FONT POINT-SIZE="8">(casino)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">게임종류</TD></TR><TR><TD ALIGN="LEFT">칩스액면</TD></TR><TR><TD ALIGN="LEFT">게임테이블</TD></TR><TR><TD ALIGN="LEFT">게임머신</TD></TR><TR><TD ALIGN="LEFT">카지노입장 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">게임기록 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">칩스전표</TD></TR><TR><TD ALIGN="LEFT">테이블일마감</TD></TR><TR><TD ALIGN="LEFT">마감칩스내역</TD></TR><TR><TD ALIGN="LEFT">계수</TD></TR><TR><TD ALIGN="LEFT">계수내역</TD></TR><TR><TD ALIGN="LEFT">머신일마감</TD></TR><TR><TD ALIGN="LEFT">잭팟지급</TD></TR><TR><TD ALIGN="LEFT">카지노일마감</TD></TR><TR><TD ALIGN="LEFT">마감차이</TD></TR></TABLE>> tooltip="CMS. 입장, 테이블·머신, 게임기록, 칩스전표, 계수, 테이블·머신·카지노 일마감, 마감 차이"];
+  cage [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF3E0"><TR><TD BGCOLOR="#EF6C00"><FONT COLOR="white"><B>케이지</B> <FONT POINT-SIZE="8">(cage)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">환율</TD></TR><TR><TD ALIGN="LEFT">케이지거래 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">크레딧한도</TD></TR><TR><TD ALIGN="LEFT">크레딧전표</TD></TR><TR><TD ALIGN="LEFT">케이지일마감</TD></TR><TR><TD ALIGN="LEFT">시재실사내역</TD></TR></TABLE>> tooltip="환전, 칩스 교환, 크레딧, 현금·칩스 시재 마감"];
+  tito [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFDE7"><TR><TD BGCOLOR="#F9A825"><FONT COLOR="white"><B>티켓</B> <FONT POINT-SIZE="8">(tito)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">무인교환기</TD></TR><TR><TD ALIGN="LEFT">티켓</TD></TR><TR><TD ALIGN="LEFT">티켓이력 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR></TABLE>> tooltip="TITO. 머신 티켓의 발권과 회수, 무인 교환기"];
+  hotel [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8EAF6"><TR><TD BGCOLOR="#3949AB"><FONT COLOR="white"><B>호텔</B> <FONT POINT-SIZE="8">(hotel)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">객실유형</TD></TR><TR><TD ALIGN="LEFT">객실</TD></TR><TR><TD ALIGN="LEFT">일자별요금</TD></TR><TR><TD ALIGN="LEFT">예약</TD></TR><TR><TD ALIGN="LEFT">투숙</TD></TR><TR><TD ALIGN="LEFT">고객계정</TD></TR><TR><TD ALIGN="LEFT">고객계정내역 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">객실정비</TD></TR><TR><TD ALIGN="LEFT">야간감사</TD></TR><TR><TD ALIGN="LEFT">야간감사단계</TD></TR><TR><TD ALIGN="LEFT">호텔일일실적</TD></TR></TABLE>> tooltip="PMS. 객실·요금·예약·투숙·고객계정, 객실정비, 야간감사(영업일 마감)"];
+  pricing [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F5E9"><TR><TD BGCOLOR="#43A047"><FONT COLOR="white"><B>단가관리</B> <FONT POINT-SIZE="8">(pricing)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">품목</TD></TR><TR><TD ALIGN="LEFT">공급사</TD></TR><TR><TD ALIGN="LEFT">단가계약</TD></TR><TR><TD ALIGN="LEFT">단가변경신청</TD></TR><TR><TD ALIGN="LEFT">발주</TD></TR><TR><TD ALIGN="LEFT">발주내역</TD></TR><TR><TD ALIGN="LEFT">메뉴</TD></TR><TR><TD ALIGN="LEFT">레시피</TD></TR><TR><TD ALIGN="LEFT">메뉴일판매</TD></TR></TABLE>> tooltip="품목·공급사·단가계약, 단가변경 결재, 발주, 메뉴 원가"];
+  hr [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EFEBE9"><TR><TD BGCOLOR="#6D4C41"><FONT COLOR="white"><B>인사</B> <FONT POINT-SIZE="8">(hr)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">부서</TD></TR><TR><TD ALIGN="LEFT">직원</TD></TR><TR><TD ALIGN="LEFT">근무기록 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">휴가신청</TD></TR><TR><TD ALIGN="LEFT">급여</TD></TR><TR><TD ALIGN="LEFT">법정교육이수</TD></TR></TABLE>> tooltip="부서·직원, 근무기록, 휴가, 급여, 법정교육"];
+  compliance [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3E5F5"><TR><TD BGCOLOR="#8E24AA"><FONT COLOR="white"><B>준법</B> <FONT POINT-SIZE="8">(compliance)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">고객확인</TD></TR><TR><TD ALIGN="LEFT">의심거래탐지</TD></TR><TR><TD ALIGN="LEFT">고액현금거래보고</TD></TR><TR><TD ALIGN="LEFT">의심거래보고</TD></TR><TR><TD ALIGN="LEFT">검사·점검</TD></TR><TR><TD ALIGN="LEFT">기금·세금적립</TD></TR><TR><TD ALIGN="LEFT">기금·세금구간</TD></TR><TR><TD ALIGN="LEFT">감독기관보고</TD></TR></TABLE>> tooltip="고객확인, 의심거래 탐지, CTR·STR, 검사, 기금·세금, 감독기관 보고"];
+  surveillance [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#ECEFF1"><TR><TD BGCOLOR="#37474F"><FONT COLOR="white"><B>서베일런스</B> <FONT POINT-SIZE="8">(surveillance)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">카메라</TD></TR><TR><TD ALIGN="LEFT">카메라감시대상</TD></TR><TR><TD ALIGN="LEFT">카메라장애</TD></TR><TR><TD ALIGN="LEFT">녹화보관</TD></TR><TR><TD ALIGN="LEFT">녹화파기대장</TD></TR><TR><TD ALIGN="LEFT">모니터링일지</TD></TR><TR><TD ALIGN="LEFT">감시알림</TD></TR><TR><TD ALIGN="LEFT">사건</TD></TR><TR><TD ALIGN="LEFT">사건조치</TD></TR><TR><TD ALIGN="LEFT">보존영상</TD></TR><TR><TD ALIGN="LEFT">영상열람신청</TD></TR></TABLE>> tooltip="카메라, 녹화 보관·파기, 모니터링, 감시 알림, 사건, 보존 영상, 영상 열람·반출"];
+  integration [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E0F7FA"><TR><TD BGCOLOR="#00ACC1"><FONT COLOR="white"><B>외부연동</B> <FONT POINT-SIZE="8">(integration)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">연동기관</TD></TR><TR><TD ALIGN="LEFT">연동정의</TD></TR><TR><TD ALIGN="LEFT">연동전문 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">연동시도이력 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">머신이벤트 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">카드매입정산</TD></TR></TABLE>> tooltip="머신 관제, 금융정보분석원, 감독기관, 카드사, 환율, 온라인여행사 연동과 재시도"];
+  accounting [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#ECEFF1"><TR><TD BGCOLOR="#546E7A"><FONT COLOR="white"><B>회계</B> <FONT POINT-SIZE="8">(accounting)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">계정과목</TD></TR><TR><TD ALIGN="LEFT">회계분개 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR></TABLE>> tooltip="계정과목, 영업일 마감이 만드는 회계분개"];
+  dw [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F5E9"><TR><TD BGCOLOR="#2E7D32"><FONT COLOR="white"><B>데이터웨어하우스</B> <FONT POINT-SIZE="8">(dw)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">날짜차원</TD></TR><TR><TD ALIGN="LEFT">사업장차원</TD></TR><TR><TD ALIGN="LEFT">게임차원</TD></TR><TR><TD ALIGN="LEFT">카지노일별사실</TD></TR><TR><TD ALIGN="LEFT">입장일별사실</TD></TR><TR><TD ALIGN="LEFT">매출일별사실</TD></TR><TR><TD ALIGN="LEFT">인건비월별사실</TD></TR><TR><TD ALIGN="LEFT">고객가치</TD></TR><TR><TD ALIGN="LEFT">데이터품질결과</TD></TR></TABLE>> tooltip="DW. 차원과 일별 사실, 고객가치, 데이터 품질 점검"];
+  audit [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F5F5F5"><TR><TD BGCOLOR="#757575"><FONT COLOR="white"><B>감사/보안</B> <FONT POINT-SIZE="8">(audit)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">감사로그 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">개인정보접근기록 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR></TABLE>> tooltip="시스템 감사로그, 개인정보 접근기록"];
+  digital [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EDE7F6"><TR><TD BGCOLOR="#5E35B1"><FONT COLOR="white"><B>디지털채널</B> <FONT POINT-SIZE="8">(digital)</FONT></FONT></TD></TR><TR><TD ALIGN="LEFT">온라인회원</TD></TR><TR><TD ALIGN="LEFT">웹세션</TD></TR><TR><TD ALIGN="LEFT">로그인이력 <FONT POINT-SIZE="7" COLOR="#888888">(파티션)</FONT></TD></TR><TR><TD ALIGN="LEFT">공지사항</TD></TR><TR><TD ALIGN="LEFT">자주묻는질문</TD></TR><TR><TD ALIGN="LEFT">1:1문의</TD></TR></TABLE>> tooltip="고객 사이트 회원·세션, 로그인 이력, 문의, 공지, FAQ"];
+  casino -> cage [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  casino -> compliance [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  casino -> integration [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  casino -> surveillance [label="6" dir=both arrowtail=teetee arrowhead=crow];
+  casino -> tito [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  common -> audit [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  common -> cage [label="6" dir=both arrowtail=teetee arrowhead=crow];
+  common -> casino [label="14" dir=both arrowtail=teetee arrowhead=crow];
+  common -> compliance [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  common -> customer [label="8" dir=both arrowtail=teetee arrowhead=crow];
+  common -> digital [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  common -> hotel [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  common -> hr [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  common -> pricing [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  common -> surveillance [label="7" dir=both arrowtail=teetee arrowhead=crow];
+  common -> tito [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> audit [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> cage [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> casino [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> compliance [label="4" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> digital [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> hotel [label="4" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> resort [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> surveillance [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  customer -> tito [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  hotel -> resort [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  hr -> common [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  hr -> surveillance [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> accounting [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> cage [label="4" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> casino [label="11" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> common [label="1" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> compliance [label="6" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> customer [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> hotel [label="8" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> hr [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> integration [label="3" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> pricing [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> surveillance [label="6" dir=both arrowtail=teetee arrowhead=crow];
+  resort -> tito [label="2" dir=both arrowtail=teetee arrowhead=crow];
+  {rank=same; resort; customer;}
+  {rank=same; casino; hotel; tito; hr;}
+  {rank=same; cage; pricing; digital; accounting;}
+  {rank=same; compliance; surveillance; integration; audit; dw;}
+}

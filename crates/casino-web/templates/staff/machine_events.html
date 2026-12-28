@@ -1,0 +1,7 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/integration">외부 연동으로</a><h1>머신 이벤트</h1><p>머신 관리 서버가 보내는 이벤트입니다. 최근 31일치를 봅니다. 작업번호 없이 문이 열리면 서베일런스에 바로 알립니다.</p></div>
+{% call m::tabs(tabs, "/staff/integration/machine-events?p=") %}{% endcall %}
+<form action="/staff/integration/machine-events" method="get" class="filters"><input type="hidden" name="p" value="{{ property }}"><label class="visually-hidden" for="kind">이벤트</label>{% call m::select("kind", kind) %}{% endcall %}<button class="btn">보기</button></form>
+{% include "grid.html" %}{% include "staff/pager.html" %}
+{% endblock %}

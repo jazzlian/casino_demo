@@ -1,0 +1,11 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close">카지노 마감으로</a><h1>{{ p.property_name }} 카지노 마감 보고서</h1><p>{{ date|date_ko }} 영업분. {% if let Some(u) = p.confirmed_by %}{{ u|subject }} {{ p.confirmed_at|time_opt }}에 확정했습니다.{% endif %} 총매출액은 고객에게 받은 금액에서 고객에게 준 금액을 뺀 값입니다(관광진흥법 시행령 제30조).</p><p class="no-print"><button type="button" class="btn small quiet" data-print>인쇄</button></p></div>
+<section>{% let grid = summary %}{% include "grid.html" %}</section>
+<section>{% let grid = chips %}{% include "grid.html" %}</section>
+<section>{% let grid = tables %}{% include "grid.html" %}</section>
+<section>{% let grid = machines %}{% include "grid.html" %}</section>
+<section>{% let grid = counts %}{% include "grid.html" %}</section>
+<section>{% let grid = cage %}{% include "grid.html" %}</section>
+<section>{% let grid = variances %}{% include "grid.html" %}</section>
+{% endblock %}

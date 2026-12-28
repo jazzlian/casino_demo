@@ -1,0 +1,5 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close/{{ p.property_code }}">{{ p.property_name }} 마감 순서로</a><h1>테이블 칩스 마감</h1><p>{{ p.tables }}대 가운데 {{ p.trays }}대를 마감했습니다. 드롭과 매출은 계수를 마친 뒤에 나옵니다.</p></div>
+{% include "grid.html" %}
+{% endblock %}

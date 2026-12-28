@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block body %}{% include "my/menu.html" %}
+<div class="page-head"><h1>내 예약</h1></div>
+{% if list.is_empty() %}<div class="empty"><p>예약한 적이 없습니다.</p><a class="btn" href="/rooms">객실 찾기</a></div>{% else %}<div class="scroll"><table><thead><tr><th scope="col">예약번호</th><th scope="col">객실</th><th scope="col">입실</th><th scope="col" class="num">박수</th><th scope="col">상태</th></tr></thead><tbody>{% for t in list %}<tr{% if t.status == "04" || t.status == "05" %} class="off"{% endif %}><th scope="row"><a href="/my/reservations/{{ t.id }}">{{ t.no }}</a></th><td>{{ t.property }} {{ t.room }}</td><td>{{ t.arrival|date }}</td><td class="num">{{ t.nights() }}박</td><td><span class="tag {% if t.status == "01" || t.status == "02" %}good{% else %}off{% endif %}">{{ t.status_name }}</span></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/night-audit">야간감사로</a><h1>{{ a.property_name }} 일일 영업보고</h1><p>{{ a.business_date|date_ko }} 영업분. {% if let Some(u) = a.auditor %}{{ u|subject }} {% endif %}{{ a.completed_at|time_opt }}에 감사를 마쳤습니다.</p><p class="no-print"><button type="button" class="btn small quiet" data-print>인쇄</button></p></div>
+<section>{% let grid = summary %}{% include "grid.html" %}</section>
+<section><h2>투숙객 미결잔액</h2><dl class="figures"><div><dt>전일 잔액</dt><dd>{{ a.opening|won }}</dd></div><div><dt>오늘 청구</dt><dd>{{ a.charge|won }}</dd></div><div><dt>오늘 결제</dt><dd>{{ a.payment|won }}</dd></div><div><dt>당일 잔액</dt><dd>{{ a.closing|won }}</dd></div></dl></section>
+<section>{% let grid = steps %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section>{% let grid = revenue %}{% include "grid.html" %}</section><section>{% let grid = types %}{% include "grid.html" %}</section></div>
+<section><figure><figcaption><h2>최근 30일 점유율</h2></figcaption>{% let chart = trend %}{% include "staff/chart.html" %}</figure></section>
+{% endblock %}

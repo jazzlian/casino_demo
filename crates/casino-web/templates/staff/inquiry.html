@@ -1,0 +1,6 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/inquiries">문의 목록으로</a><h1>{{ q.title }}</h1><p>{{ q.customer_name }} ({{ q.customer_no }}), {{ q.category }}, {{ q.asked_at|time }}</p></div>
+<div class="stack narrow"><p class="note">{{ q.body }}</p>
+{% if let Some(a) = q.answer %}<section><h2>답변</h2><p>{{ a }}</p><p class="small muted">{{ q.answered_by.as_deref().unwrap_or("") }}, {{ q.answered_at|time_opt }}</p></section>{% else %}<form class="panel" method="post" action="/staff/inquiries/{{ q.inquiry_id }}"><label for="answer">답변</label><textarea id="answer" name="answer" maxlength="2000" required></textarea><button class="btn">답변 보내기</button></form>{% endif %}</div>
+{% endblock %}

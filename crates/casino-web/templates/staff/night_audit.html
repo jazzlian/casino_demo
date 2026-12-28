@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><h1>야간감사</h1><p>하루 영업을 닫는 일입니다. 오지 않은 손님을 정리하고, 묵는 손님에게 객실료를 올리고, 받을 금액이 전날에서 오늘로 정확히 넘어갔는지 맞춥니다.</p></div>
+<div class="panels">{% for c in cards %}<div class="panel"><h2>{{ c.a.property_name }}</h2>
+<p>{% if c.a.done() %}<span class="tag good">감사를 마침</span>{% else if c.a.started() %}<span class="tag warn">감사 진행 중</span>{% else %}<span class="tag off">감사 전</span>{% endif %}</p>
+<dl class="facts single"><div><dt>투숙</dt><dd>{{ c.f.in_house }}실</dd></div><div><dt>남은 도착</dt><dd>{{ c.f.arrivals }}건</dd></div><div><dt>남은 출발</dt><dd>{{ c.f.departures }}건</dd></div></dl>
+{% if c.a.done() %}<a class="btn quiet" href="/staff/night-audit/{{ c.a.property_code }}/{{ c.a.business_date|iso }}">일일 영업보고</a>{% else %}<a class="btn" href="/staff/night-audit/{{ c.a.property_code }}">{% if c.a.started() %}감사 이어 하기{% else %}점검표 보기{% endif %}</a>{% endif %}</div>{% endfor %}</div>
+<section>{% let grid = history %}{% include "grid.html" %}</section>
+{% endblock %}

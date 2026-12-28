@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>티켓(TITO)</h1><p>머신에서 나온 티켓을 검증번호로 찾아 상태와 이력을 봅니다.</p></div>
+<form action="/staff/tito" method="get" class="filters"><label class="visually-hidden" for="no">검증번호</label><input type="search" id="no" name="no" value="{{ query }}" inputmode="numeric" placeholder="검증번호 18자리"><button class="btn">찾기</button></form>
+{% if let Some(p) = problem %}<p class="note bad mb" role="alert">{{ p }}</p>{% endif %}
+<section>{% let grid = liability %}{% include "grid.html" %}</section>
+<section>{% call m::tabs(tabs, "/staff/tito?p=") %}{% endcall %}{% let grid = recent %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section>{% let grid = expiring %}{% include "grid.html" %}</section><section>{% let grid = refused %}{% include "grid.html" %}</section></div>
+{% endblock %}

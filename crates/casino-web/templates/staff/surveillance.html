@@ -1,0 +1,11 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>서베일런스</h1><p>카지노와 케이지에서 올라온 알림을 확인하고, 필요하면 사건으로 넘겨 영상을 보존합니다. 이 화면은 영상 자체를 재생하지 않습니다.</p></div>
+{% let here = "home" %}{% include "staff/sv_menu.html" %}
+{% call m::tabs(tabs, "/staff/surveillance?p=") %}{% endcall %}
+<section class="first"><h2>확인을 기다리는 알림</h2>{% if open.is_empty() %}<div class="empty"><p>모든 알림을 확인했습니다.</p></div>{% else %}<div class="scroll"><table><thead><tr><th scope="col">중요도</th><th scope="col">알림</th><th scope="col">종류</th><th scope="col">시각</th><th scope="col">자리</th><th scope="col">카메라</th></tr></thead><tbody>{% for a in open %}<tr><td><span class="tag {{ a.tone() }}">{{ a.severity_name }}</span></td><th scope="row"><a href="/staff/surveillance/alerts/{{ a.alert_id }}">{{ a.title }}</a></th><td>{{ a.type_name }}</td><td class="nowrap">{{ a.alert_at|time }}</td><td>{% if let Some(n) = a.table_no %}{{ n }}{% else if let Some(n) = a.machine_no %}{{ n }}{% else %}–{% endif %}</td><td>{{ a.camera_no.as_deref().unwrap_or("–") }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}{% if waiting > 0 %}<p class="spaced"><a href="/staff/surveillance/requests?p={{ property }}">답을 기다리는 영상 신청 {{ waiting }}건</a></p>{% endif %}</section>
+<section><h2>카메라 배치</h2><ul class="keys"><li>▲ 카메라. 누르면 녹화물과 장애 이력을 봅니다.</li><li><i class="k-alarm"></i>비추는 정상 카메라가 없는 자리</li></ul><div class="scroll">{{ plan|safe }}</div></section>
+<div class="halves spaced"><section>{% let grid = blind %}{% include "grid.html" %}</section><section>{% let grid = outages %}{% include "grid.html" %}</section></div>
+<section>{% let grid = cases %}{% include "grid.html" %}</section>
+<section>{% let grid = logs %}{% include "grid.html" %}</section>
+{% endblock %}

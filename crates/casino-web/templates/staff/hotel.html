@@ -1,0 +1,12 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>객실과 예약</h1><p class="inline"><a href="/staff/hotel/reservations?p={{ property }}">예약 조회</a> <a href="/staff/hotel/reservations/new?p={{ property }}">전화·현장 예약 받기</a></p></div>
+{% call m::tabs(tabs, "/staff/hotel?p=") %}{% endcall %}
+<dl class="figures"><div><dt>투숙</dt><dd>{{ counts[0] }}실</dd></div><div><dt>바로 입실 가능</dt><dd>{{ counts[1] }}실</dd></div><div><dt>정비 대기</dt><dd>{{ counts[2] }}실</dd></div><div><dt>판매 중지</dt><dd>{{ counts[3] }}실</dd></div></dl>
+<section><h2>층별 현황</h2><ul class="keys"><li><i class="k-in"></i>투숙</li><li><i class="k-ready"></i>바로 입실</li><li><i class="k-dirty"></i>정비 대기</li><li><i class="k-out"></i>판매 중지</li><li><i class="k-due"></i>오늘 떠날 손님</li></ul>
+<div class="board">{% for f in floors %}<div><b>{{ f.no }}층</b><ul>{% for r in f.rooms %}<li>{% if let Some(id) = r.stay_id %}<a class="{{ r.class() }}{% if r.due_out %} due{% endif %}" href="/staff/hotel/stays/{{ id }}" title="{{ r.type_name }}, {{ r.status_name }}"><b class="no">{{ r.room_no }}</b><small>{{ r.guest.as_deref().unwrap_or("") }}</small></a>{% else %}<span class="room {{ r.class() }}" title="{{ r.type_name }}, {{ r.status_name }}"><b class="no">{{ r.room_no }}</b><small>{{ r.type_name }}</small></span>{% endif %}</li>{% endfor %}</ul></div>{% endfor %}</div></section>
+<section>{% let grid = arrivals %}{% include "grid.html" %}</section>
+<section>{% let grid = departures %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section><h2>정비 대기</h2>{% if dirty.is_empty() %}<p class="muted">정비할 객실이 없습니다.</p>{% else %}<div class="scroll"><table><tbody>{% for r in dirty %}<tr><th scope="row">{{ r.room_no }}</th><td>{{ r.type_name }}</td><td class="num"><form method="post" action="/staff/hotel/rooms/{{ r.room_id }}" class="inline end"><button class="btn small" name="action" value="ready">정비 완료</button><button class="btn small quiet" name="action" value="out">판매 중지</button></form></td></tr>{% endfor %}</tbody></table></div>{% endif %}</section>
+<section><h2>판매 중지</h2>{% if out.is_empty() %}<p class="muted">판매를 막은 객실이 없습니다.</p>{% else %}<div class="scroll"><table><tbody>{% for r in out %}<tr><th scope="row">{{ r.room_no }}</th><td>{{ r.type_name }}</td><td class="num"><form method="post" action="/staff/hotel/rooms/{{ r.room_id }}"><button class="btn small quiet" name="action" value="back">다시 판매</button></form></td></tr>{% endfor %}</tbody></table></div>{% endif %}</section></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close">카지노 마감으로</a><h1>{{ p.property_name }} 카지노 마감</h1><p>{{ p.business_date|date_ko }} 영업분입니다. 위에서부터 차례로 끝내야 다음 단계가 열립니다.</p></div>
+{% let base = "/staff/casino-close/{}"|format(p.property_code) %}
+<ol class="steps">
+<li class="{{ p.mark(1) }}"><strong>영업 종료</strong><p>{% if p.now(1) %}데모 데이터는 오후 3시까지의 영업만 들어 있습니다. 누르면 다음 날 오전 6시까지의 손님과 게임을 만들고 마감 입력을 엽니다.{% else %}그날 게임을 마쳤습니다.{% endif %}</p>{% if p.now(1) && may_confirm %}<form class="do" method="post" action="{{ base }}/end"><button class="btn small" data-confirm="영업을 마칠까요? 오늘 손님은 더 들어올 수 없습니다.">영업 종료</button></form>{% endif %}</li>
+<li class="{{ p.mark(2) }}"><strong>테이블 칩스 마감</strong><p>테이블마다 트레이에 남은 칩스를 액면별로 셉니다. {{ p.trays }} / {{ p.tables }}대</p>{% if !p.now(1) %}<a class="btn small quiet do" href="{{ base }}/tables">{% if may_tables && !p.passed(3) %}칩스 세기{% else %}보기{% endif %}</a>{% endif %}</li>
+<li class="{{ p.mark(3) }}"><strong>드롭박스 계수</strong><p>카운트룸에서 세 사람이 계산, 집계표, 감독을 나눠 맡습니다.</p>{% if may_count && p.passed(2) && !p.passed(7) %}<a class="btn small{% if !p.now(3) %} quiet{% endif %} do" href="{{ base }}/count/tables">{% if p.table_count %}다시 세기{% else %}계수하기{% endif %}</a>{% endif %}</li>
+<li class="{{ p.mark(4) }}"><strong>머신 현금함 계수</strong><p>머신이 보낸 미터의 지폐 금액과 현금함에서 센 금액을 맞춥니다.</p>{% if may_count && p.passed(3) && !p.passed(7) %}<a class="btn small{% if !p.now(4) %} quiet{% endif %} do" href="{{ base }}/count/machines">{% if p.machine_count %}다시 세기{% else %}계수하기{% endif %}</a>{% endif %}</li>
+<li class="{{ p.mark(5) }}"><strong>케이지 실사</strong><p>계수실에서 넘어온 현금까지 더해 원화와 칩스를 권종별로 셉니다.</p>{% if may_cage && p.passed(4) && !p.passed(7) %}<a class="btn small{% if !p.now(5) %} quiet{% endif %} do" href="{{ base }}/cage">{% if p.cage %}다시 세기{% else %}실사하기{% endif %}</a>{% endif %}</li>
+<li class="{{ p.mark(6) }}"><strong>차이 사유</strong><p>{% if p.variances == 0 %}예상과 다른 금액이 없습니다.{% else %}예상과 다른 {{ p.variances }}건 가운데 {{ p.unexplained }}건에 사유가 없습니다.{% endif %}</p>{% if p.variances > 0 %}<a class="btn small quiet do" href="{{ base }}/variances">{% if may_confirm && p.unexplained > 0 %}사유 적기{% else %}보기{% endif %}</a>{% endif %}</li>
+<li class="{{ p.mark(7) }}"><strong>확정</strong><p>{% if p.now(7) && may_confirm && counted_myself %}직접 센 사람은 확정할 수 없습니다. 로그아웃한 뒤 카지노 총괄로 들어가 확정해 주세요.{% else %}확정하면 그날의 전표, 거래, 마감 값을 고칠 수 없습니다.{% endif %}</p>{% if p.now(7) && may_confirm && !counted_myself %}<form class="do" method="post" action="{{ base }}/confirm"><button class="btn small" data-confirm="마감을 확정할까요? 되돌릴 수 없습니다.">마감 확정</button></form>{% else if p.passed(7) %}<a class="btn small quiet do" href="{{ base }}/{{ p.business_date|iso }}">보고서</a>{% endif %}</li>
+</ol>
+{% if may_confirm && !p.passed(7) && !p.now(7) %}<form class="panel spaced" method="post" action="{{ base }}/fill"><h2>나머지 자동 입력</h2><p class="small">체험용 기능입니다. 아직 입력하지 않은 항목을 모의 값으로 채우고 확정만 남겨 둡니다. 직접 입력한 값은 바꾸지 않습니다.</p><button class="btn quiet">남은 항목 채우기</button></form>{% endif %}
+<section>{% let grid = counts %}{% include "grid.html" %}</section>
+{% endblock %}

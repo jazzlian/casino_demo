@@ -1,0 +1,15 @@
+{% extends "layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>객실 예약</h1><p>요금은 부가가치세 10%를 더한 전체 금액입니다.{% if let Some(c) = ui.customer %} {{ c.tier_name.as_deref().unwrap_or("회원") }} 할인 {{ discount|rate }}를 뺐습니다.{% else %} <a href="/login?next=/rooms">로그인</a>하면 회원 할인가로 보입니다.{% endif %}</p></div>
+{% if let Some(p) = problem %}<p class="note bad mb" role="alert">{{ p }}</p>{% endif %}
+<form class="search flush" action="/rooms" method="get" data-live-form="/rooms">
+  <div><label for="p">호텔</label>{% call m::select("p", hotels) %}{% endcall %}</div>
+  <div><label for="from">입실</label><input type="date" id="from" name="from" value="{{ stay.from|iso }}" min="{{ ui.today|iso }}" required></div>
+  <div><label for="to">퇴실</label><input type="date" id="to" name="to" value="{{ stay.to|iso }}" min="{{ ui.today|iso }}" required></div>
+  <div><label for="guests">인원</label>{% call m::select("guests", guests) %}{% endcall %}</div>
+  <button class="btn">객실 찾기</button>
+</form>
+<section data-live="list">{% if list.is_empty() %}<div class="empty"><p>고른 날짜와 인원에 맞는 객실이 없습니다. 날짜를 바꾸거나 인원을 줄여 주세요.</p></div>{% else %}<ul class="rooms">
+{% for f in list %}<li>{{ f.pane|safe }}<div><p class="spec">{{ f.offer.property_name }}</p><h3>{{ f.offer.type_name }}</h3><p class="spec">{{ f.offer.view_name }} 전망, {{ f.offer.room_area }}㎡, {{ f.offer.bed_type }}, 최대 {{ f.offer.max_guests }}명</p><p>{{ f.offer.description }}</p></div>
+<div class="price"><div>{% if f.offer.net < f.offer.gross %}<span class="small muted">{{ f.offer.nights }}박, 회원 할인가</span>{% else %}<span class="small muted">{{ f.offer.nights }}박</span>{% endif %}<br><strong>{{ f.offer.total()|won }}</strong>{% if f.offer.left_rooms > 0 && f.offer.left_rooms <= 5 %}<br><span class="tag warn">{{ f.offer.left_rooms }}실 남음</span>{% endif %}</div>{% if f.offer.left_rooms > 0 %}<a class="btn" href="/rooms/{{ f.offer.room_type_id }}?from={{ stay.from|iso }}&amp;to={{ stay.to|iso }}&amp;guests={{ stay.guests }}">고르기</a>{% else %}<span class="tag off">마감</span>{% endif %}</div></li>{% endfor %}</ul>{% endif %}</section>
+{% endblock %}

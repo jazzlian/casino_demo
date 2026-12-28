@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>회계와 기금</h1><p>영업일 마감이 카지노, 호텔, 케이지, 카드, 급여 전표를 만듭니다. <a href="/staff/finance/journal">하루 전표 보기</a></p></div>
+<form action="/staff/finance" method="get" class="filters"><label class="visually-hidden" for="month">달</label>{% call m::select("month", months) %}{% endcall %}<button class="btn">보기</button></form>
+<section>{% let grid = pnl %}{% include "grid.html" %}</section>
+<section>{% let grid = levy %}{% include "grid.html" %}</section>
+<section>{% let grid = balance %}{% include "grid.html" %}</section>
+<section>{% let grid = check %}{% include "grid.html" %}</section>
+{% endblock %}

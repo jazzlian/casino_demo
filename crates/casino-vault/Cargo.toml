@@ -1,0 +1,14 @@
+[package]
+name = "casino-vault"
+description = "신분증 번호 암호화(AES-256-GCM)와 검색값(HMAC-SHA-256)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+aes-gcm = "0.11"
+anyhow.workspace = true
+getrandom = "0.4"
+hmac = "0.13"
+sha2 = "0.11"

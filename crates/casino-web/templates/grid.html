@@ -1,0 +1,4 @@
+{% if !grid.caption.is_empty() %}<h2 class="mb">{{ grid.caption }}</h2>{% endif %}
+{% if grid.rows.is_empty() %}<div class="empty"><p>{{ grid.empty }}</p></div>{% else %}
+<div class="scroll"><table><thead><tr>{% for h in grid.head %}<th scope="col"{% if h.1 %} class="num"{% endif %}>{{ h.0 }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in grid.rows %}<tr{% if r[0].text == "합계" %} class="total"{% endif %}>{% for c in r %}<td{% if !c.class.is_empty() %} class="{{ c.class }}"{% endif %}>{% if !c.href.is_empty() %}<a href="{{ c.href }}">{{ c.text }}</a>{% else if !c.tone.is_empty() %}<span class="tag {{ c.tone }}">{{ c.text }}</span>{% else %}{{ c.text }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}

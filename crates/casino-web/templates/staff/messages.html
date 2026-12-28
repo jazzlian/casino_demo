@@ -1,0 +1,6 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/integration">외부 연동으로</a><h1>전문 조회</h1></div>
+<form action="/staff/integration/messages" method="get" class="filters"><label class="visually-hidden" for="interface">연동</label>{% call m::select("interface", interfaces) %}{% endcall %}<label class="visually-hidden" for="status">상태</label>{% call m::select("status", status) %}{% endcall %}<button class="btn">보기</button></form>
+{% include "grid.html" %}{% include "staff/pager.html" %}
+{% endblock %}

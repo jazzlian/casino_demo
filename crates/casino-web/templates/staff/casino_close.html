@@ -1,0 +1,7 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><h1>카지노 마감</h1><p>영업을 마친 뒤 칩스와 현금을 세어 그날 매출을 확정합니다. 테이블 칩스는 피트 감독이, 현금은 계산실이, 시재는 케이지가 세고, 확정은 세지 않은 카지노 총괄이 합니다.</p></div>
+<div class="scroll"><table><thead><tr><th scope="col">사업장</th><th scope="col">지금 단계</th><th scope="col" class="num">마감한 테이블</th><th scope="col">드롭 계수</th><th scope="col">머신 계수</th><th scope="col">케이지 실사</th><th scope="col" class="num">사유 없는 차이</th></tr></thead><tbody>
+{% for p in list %}<tr><th scope="row"><a href="/staff/casino-close/{{ p.property_code }}">{{ p.property_name }}</a></th><td><span class="tag {{ p.tone() }}">{{ p.status_name() }}</span></td><td class="num">{{ p.trays }} / {{ p.tables }}</td><td>{% if p.table_count %}끝남{% else %}–{% endif %}</td><td>{% if p.machine_count %}끝남{% else %}–{% endif %}</td><td>{% if p.cage %}끝남{% else %}–{% endif %}</td><td class="num">{{ p.unexplained }}</td></tr>{% endfor %}</tbody></table></div>
+<section>{% let grid = history %}{% include "grid.html" %}</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block body %}{% include "my/menu.html" %}
+<div class="page-head"><h1>포인트</h1><p>쓸 수 있는 포인트는 <strong>{{ balance|num }}</strong>점입니다. 식음업장에서 1포인트를 1원으로 씁니다.</p></div>
+{% include "grid.html" %}{% include "staff/pager.html" %}
+{% endblock %}

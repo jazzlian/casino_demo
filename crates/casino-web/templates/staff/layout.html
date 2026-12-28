@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ ui.title }} | 클라우드브로리조트 업무화면</title>
+<link rel="icon" href="/static/favicon.svg?v={{ ui.version() }}" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css?v={{ ui.version() }}">
+<link rel="stylesheet" href="/static/staff.css?v={{ ui.version() }}">
+<script src="/static/site.js?v={{ ui.version() }}" defer></script>
+</head>
+<body class="staff">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="desk-head">
+  <a class="brand" href="/staff"><img src="/static/favicon.svg?v={{ ui.version() }}" alt="" width="40" height="23">클라우드브로리조트</a>
+  <p>영업일 <strong>{{ ui.today|date }}</strong></p>
+  {% if let Some(s) = ui.staff %}<div class="account"><span>{{ s.user_name }} <span class="muted">{% if let Some(p) = s.property_name %}{{ p }} {% endif %}{{ s.role_name }}</span></span><form method="post" action="/staff/logout"><button class="link">로그아웃</button></form></div>{% endif %}
+</header>
+<div class="desk">
+{% if let Some(s) = ui.staff %}<nav class="desk-menu" aria-label="업무 메뉴">
+  <a href="/staff"{% if ui.at("staff") %} aria-current="page"{% endif %}>업무 현황</a>
+  {% if s.can_admission() || s.can_tables() || s.can_close() || s.can_tito() %}<p>카지노</p>
+  {% if s.can_admission() %}<a href="/staff/admission"{% if ui.at("admission") %} aria-current="page"{% endif %}>입장 확인</a>{% endif %}
+  {% if s.can_tables() %}<a href="/staff/floor"{% if ui.at("floor") || ui.at("tables") %} aria-current="page"{% endif %}>플로어와 전표</a>{% endif %}
+  {% if s.can_cage() %}<a href="/staff/cage"{% if ui.at("cage") %} aria-current="page"{% endif %}>케이지</a>{% endif %}
+  {% if s.can_tito() %}<a href="/staff/tito"{% if ui.at("tito") %} aria-current="page"{% endif %}>티켓(TITO)</a>{% endif %}
+  {% if s.can_close() %}<a href="/staff/casino-close"{% if ui.at("casino-close") %} aria-current="page"{% endif %}>카지노 마감</a>{% endif %}{% endif %}
+  {% if s.can_hotel() %}<p>호텔</p>
+  <a href="/staff/hotel"{% if ui.at("hotel") %} aria-current="page"{% endif %}>객실과 예약</a>
+  <a href="/staff/night-audit"{% if ui.at("night-audit") %} aria-current="page"{% endif %}>야간감사</a>{% endif %}
+  {% if s.can_guests() || s.can_inquiries() %}<p>고객</p>
+  {% if s.can_guests() %}<a href="/staff/guests"{% if ui.at("guests") %} aria-current="page"{% endif %}>고객 조회</a>{% endif %}
+  {% if s.can_inquiries() %}<a href="/staff/inquiries"{% if ui.at("inquiries") %} aria-current="page"{% endif %}>1:1 문의</a>{% endif %}{% endif %}
+  {% if s.can_hr() || s.can_pricing() || s.can_finance() || s.can_analysis() %}<p>경영</p>
+  {% if s.can_analysis() %}<a href="/staff/analysis"{% if ui.at("analysis") %} aria-current="page"{% endif %}>분석(DW)</a>{% endif %}
+  {% if s.can_pricing() %}<a href="/staff/pricing"{% if ui.at("pricing") %} aria-current="page"{% endif %}>단가관리</a>{% endif %}
+  {% if s.can_hr() %}<a href="/staff/hr"{% if ui.at("hr") %} aria-current="page"{% endif %}>인사</a>{% endif %}
+  {% if s.can_finance() %}<a href="/staff/finance"{% if ui.at("finance") %} aria-current="page"{% endif %}>회계와 기금</a>{% endif %}{% endif %}
+  {% if s.can_compliance() || s.can_surveillance() || s.can_integration() || s.can_day_close() || s.can_access_log() %}<p>통제와 운영</p>
+  {% if s.can_surveillance() %}<a href="/staff/surveillance"{% if ui.at("surveillance") %} aria-current="page"{% endif %}>서베일런스</a>{% endif %}
+  {% if s.can_compliance() %}<a href="/staff/compliance"{% if ui.at("compliance") %} aria-current="page"{% endif %}>준법감시</a>{% endif %}
+  {% if s.can_integration() %}<a href="/staff/integration"{% if ui.at("integration") %} aria-current="page"{% endif %}>외부 연동</a>{% endif %}
+  {% if s.can_day_close() %}<a href="/staff/day-close"{% if ui.at("day-close") %} aria-current="page"{% endif %}>영업일 마감</a>{% endif %}
+  {% if s.can_access_log() %}<a href="/staff/access-log"{% if ui.at("access-log") %} aria-current="page"{% endif %}>접근기록</a>{% endif %}{% endif %}
+  <a class="out" href="/">고객 화면</a>
+</nav>{% endif %}
+<main id="main">
+{% if let Some(message) = ui.flash %}<p class="flash" role="status">{{ message }}</p>{% endif %}
+{% block body %}{% endblock %}
+</main>
+</div>
+</body>
+</html>

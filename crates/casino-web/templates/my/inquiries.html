@@ -1,0 +1,6 @@
+{% extends "layout.html" %}{% import "macros.html" as m %}
+{% block body %}{% include "my/menu.html" %}
+<div class="page-head"><h1>1:1 문의</h1></div>
+<div class="split"><section class="first"><h2>남긴 문의</h2>{% if list.is_empty() %}<div class="empty"><p>남긴 문의가 없습니다.</p></div>{% else %}<div class="faq">{% for q in list %}<details{% if loop.first %} open{% endif %}><summary>{{ q.title }} <span class="muted small">{{ q.category }}, {{ q.asked_at|time }}</span> {% if q.answer.is_some() %}<span class="tag good">답변 완료</span>{% else %}<span class="tag warn">답변 대기</span>{% endif %}</summary><div class="stack-sm"><p>{{ q.body }}</p>{% if let Some(a) = q.answer %}<p class="note"><strong>답변</strong> {{ a }}<br><span class="small muted">{{ q.answered_at|time_opt }}</span></p>{% endif %}</div></details>{% endfor %}</div>{% endif %}</section>
+<form class="total-box" method="post" action="/my/inquiries"><h2>새 문의</h2><div class="stack-sm"><label for="category">분류</label>{% call m::select("category", categories) %}{% endcall %}<label for="title">제목</label><input type="text" id="title" name="title" maxlength="100" required><label for="body">내용</label><textarea id="body" name="body" maxlength="2000" required></textarea></div><button class="btn wide">문의 남기기</button></form></div>
+{% endblock %}

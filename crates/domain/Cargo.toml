@@ -1,0 +1,12 @@
+[package]
+name = "cbr-domain"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+rand.workspace = true
+aes-gcm.workspace = true
+hmac.workspace = true
+sha2.workspace = true

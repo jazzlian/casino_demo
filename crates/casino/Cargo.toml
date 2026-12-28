@@ -1,0 +1,18 @@
+[package]
+name = "casino"
+description = "클라우드브로리조트 데모 — 데이터 구축과 리조트 사이트"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+casino-model.workspace = true
+casino-build.workspace = true
+casino-web.workspace = true
+anyhow.workspace = true
+tokio-postgres.workspace = true
+clap.workspace = true
+dotenvy = "0.15"
+tokio.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "ansi", "chrono", "tracing-log"] }

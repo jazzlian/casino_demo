@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><h1>업무 현황</h1><p>{{ greeting }}</p></div>
+{% if tasks.is_empty() %}<div class="empty"><p>지금 기다리는 일이 없습니다. 왼쪽 메뉴에서 업무를 고르세요.</p></div>{% else %}<ul class="queue">{% for t in tasks %}<li><strong>{{ t.count|num }}</strong><span>{{ t.label }}</span><a href="{{ t.link }}">{{ t.action }}</a></li>{% endfor %}</ul>{% endif %}
+<section>{% let grid = now %}{% include "grid.html" %}</section>
+{% if let Some(s) = stats %}<section><h2>이번 달 누계</h2><dl class="figures"><div><dt>카지노 매출</dt><dd>{{ s.totals.casino|amount }}</dd><p>{{ s.casino_change() }}</p></div><div><dt>입장객</dt><dd>{{ s.totals.visitors|num }}명</dd><p>{{ s.visitor_change() }}</p></div><div><dt>객실 매출</dt><dd>{{ s.totals.room|amount }}</dd><p>{{ s.room_change() }}</p></div><div><dt>객실 점유율</dt><dd>{{ s.totals.occupancy|pct }}</dd><p>{{ s.occupancy_change() }}</p></div></dl></section>
+<section><figure><figcaption><h2>월별 매출</h2><p class="small muted">지난 12개월, 모든 사업장. 카지노는 고객에게 돌려준 돈을 뺀 순매출입니다.</p></figcaption>{% let chart = s.trend %}{% include "staff/chart.html" %}</figure></section>
+<section>{% let grid = s.yesterday %}{% include "grid.html" %}</section>{% endif %}
+{% endblock %}

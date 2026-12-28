@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/compliance">준법감시로</a><h1>고액현금거래보고(CTR)</h1><p>한 고객이 한 법인에서 하루에 낸 현금이나 받은 현금이 1천만원 이상이면 30일 안에 보고합니다. 영업일을 마감할 때 대상을 만듭니다. 지금 {{ total|num }}건이 남아 있습니다.</p></div>
+{% if list.is_empty() %}<div class="empty"><p>보낼 보고가 없습니다. 영업일을 마감하면 그날 대상이 올라옵니다.</p></div>{% else %}
+<form method="post" action="/staff/compliance/ctr"><div class="scroll"><table><thead><tr><th scope="col"><input type="checkbox" data-check-all="id_" aria-label="모두 고르기"></th><th scope="col">보고번호</th><th scope="col">보고기관</th><th scope="col">고객</th><th scope="col">거래일</th><th scope="col">구분</th><th scope="col" class="num">금액</th><th scope="col" class="num">건수</th><th scope="col">기한</th><th scope="col">상태</th></tr></thead><tbody>
+{% for r in list %}<tr><td><input type="checkbox" name="id_{{ r.ctr_id }}" value="Y" aria-label="{{ r.report_no }}"></td><th scope="row">{{ r.report_no }}</th><td>{{ r.company }}</td><td><a href="/staff/guests/{{ r.customer_id }}">{{ r.customer_no }}</a>{% if r.blank_job %}<br><span class="small muted">직업 없음</span>{% endif %}</td><td>{{ r.day|date }}</td><td>{{ r.flow }}</td><td class="num">{{ r.amount|won }}</td><td class="num">{{ r.count }}</td><td>{% if r.due < ui.today %}<span class="tag bad">{{ r.due|date }}</span>{% else %}{{ r.due|date }}{% endif %}</td><td><span class="tag {{ r.tone() }}">{{ r.status_name }}</span>{% if r.status == "04" %}<br><span class="small muted">{{ r.why.as_deref().unwrap_or("") }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="panel spaced narrow"><label for="job">고객 직업(비어 있을 때)</label><input type="text" id="job" name="job" maxlength="30" placeholder="자영업"><p class="hint">직업이 비어 있는 고객은 한 명씩 골라 직업을 적고 보냅니다. 적은 값은 고객 정보에도 저장합니다.</p><button class="btn">고른 보고 보내기</button></div></form>{% endif %}
+<section>{% let grid = history %}{% include "grid.html" %}</section>
+{% endblock %}

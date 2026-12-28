@@ -1,0 +1,10 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><h1>준법감시</h1><p>보고는 외부 연동을 거쳐 모의 기관으로만 나갑니다. 실제 금융정보분석원이나 감독기관에는 아무것도 보내지 않습니다.</p></div>
+<ul class="queue"><li><strong>{{ waiting|num }}</strong><span>보내지 않은 고액현금거래보고</span><a href="/staff/compliance/ctr">보고 보내기</a></li><li><strong>{{ rejected|num }}</strong><span>반려되어 고칠 보고</span><a href="/staff/compliance/ctr">고쳐서 보내기</a></li><li><strong>{{ alerts.len() }}</strong><span>검토할 의심거래</span></li></ul>
+<section>{% let grid = deadlines %}{% include "grid.html" %}</section>
+<section>{% let grid = alerts %}{% include "grid.html" %}</section>
+<section>{% let grid = str_list %}{% include "grid.html" %}</section>
+<section id="reports"><h2>감독기관 월별 보고</h2><form method="post" action="/staff/compliance/reports"><div class="scroll"><table><thead><tr><th scope="col"><span class="visually-hidden">고르기</span></th><th scope="col">사업장</th><th scope="col">달</th><th scope="col">보고</th><th scope="col">내용</th><th scope="col">기한</th><th scope="col">상태</th></tr></thead><tbody>{% for r in reports %}<tr><td>{% if r.waiting() %}<input type="checkbox" name="id_{{ r.report_id }}" value="Y" checked aria-label="{{ r.property_name }} {{ r.kind }}">{% endif %}</td><th scope="row">{{ r.property_name }}</th><td class="nowrap">{{ r.month }}</td><td class="nowrap">{{ r.kind }}</td><td class="small">{% for l in r.lines() %}{{ l.0 }} {{ l.1 }}{% if !loop.last %}, {% endif %}{% endfor %}</td><td>{{ r.due|date }}</td><td><span class="tag {{ r.tone() }}">{{ r.status_name }}</span>{% if let Some(n) = r.receipt %}<br><span class="small muted">{{ n }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% if unsent %}<div class="actions"><button class="btn">고른 보고 보내기</button></div>{% endif %}</form></section>
+<div class="halves spaced"><section>{% let grid = inspections %}{% include "grid.html" %}</section><section>{% let grid = kyc %}{% include "grid.html" %}</section></div>
+{% endblock %}

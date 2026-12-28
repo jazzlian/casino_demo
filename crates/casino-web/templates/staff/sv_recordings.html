@@ -1,0 +1,9 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>녹화물과 파기</h1><p>보관기간이 지난 녹화물은 영업일 마감 때 지우고 파기대장에 남깁니다. 사건에 묶인 영상은 보존 기한까지 지우지 않습니다.</p></div>
+{% let property = tabs[0].value %}{% let here = "recordings" %}{% include "staff/sv_menu.html" %}
+{% call m::tabs(tabs, "/staff/surveillance/recordings?p=") %}{% endcall %}
+<section class="first">{% let grid = scenes %}{% include "grid.html" %}</section>
+<section>{% let grid = held %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section>{% let grid = disposals %}{% include "grid.html" %}</section><section>{% let grid = gaps %}{% include "grid.html" %}</section></div>
+{% endblock %}

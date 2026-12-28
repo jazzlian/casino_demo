@@ -1,0 +1,19 @@
+{% extends "layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/rooms?from={{ stay.from|iso }}&amp;to={{ stay.to|iso }}&amp;guests={{ stay.guests }}">객실 목록으로</a><h1>{{ k.type_name }}</h1><p>{{ k.property_name }}</p></div>
+<div class="split"><div class="stack-lg">
+<div>{{ pane|safe }}</div>
+<section><p class="mb">{{ k.description }}</p><dl class="facts"><div><dt>전망</dt><dd>{{ k.view }}</dd></div><div><dt>면적</dt><dd>{{ k.area }}㎡</dd></div><div><dt>침대</dt><dd>{{ k.bed }}</dd></div><div><dt>최대 인원</dt><dd>{{ k.max_guests }}명</dd></div><div><dt>체크인</dt><dd>오후 3시부터</dd></div><div><dt>체크아웃</dt><dd>오전 11시까지</dd></div></dl></section>
+<section id="calendar"><div class="section-head"><h2>{{ month.format("%Y년 %-m월") }} 요금</h2><span class="inline">{% if let Some(l) = before %}<a href="{{ l }}">지난달</a>{% endif %}{% if let Some(l) = after %}<a href="{{ l }}">다음 달</a>{% endif %}</span></div>
+<div class="calendar">{% for d in ["일", "월", "화", "수", "목", "금", "토"] %}<div class="dow">{{ d }}</div>{% endfor %}{% for _ in blanks.clone() %}<div class="none"></div>{% endfor %}{% for x in cells %}<div class="{% if x.full %}full{% else if x.low %}low{% endif %}"><b>{{ x.day }}</b><span>{{ x.price }}</span></div>{% endfor %}</div><p class="hint spaced">부가가치세를 더한 하룻밤 요금입니다. 초록색은 이 달에 가장 싼 날입니다.</p></section></div>
+<aside class="total-box"><h2>예약</h2>{% if let Some(p) = problem %}<p class="note bad" role="alert">{{ p }}</p>{% endif %}
+<form class="stack-sm" action="/rooms/{{ k.room_type_id }}/book" method="post" data-live-form="/rooms/{{ k.room_type_id }}">
+<label for="from">입실</label><input type="date" id="from" name="from" value="{{ stay.from|iso }}" min="{{ ui.today|iso }}" required>
+<label for="to">퇴실</label><input type="date" id="to" name="to" value="{{ stay.to|iso }}" min="{{ ui.today|iso }}" required>
+<label for="guests">인원</label>{% call m::select("guests", guests) %}{% endcall %}
+<label for="note">요청사항</label><input type="text" id="note" name="note" value="{{ note }}" maxlength="300" placeholder="높은 층, 아기 침대처럼 적어 주세요">
+<div data-live="price">{% if let Some(o) = offer %}<ul class="spaced"><li><span>객실료 {{ o.nights }}박</span><span>{{ o.gross|won }}</span></li>{% if o.net < o.gross %}<li><span>회원 할인 {{ discount|rate }}</span><span>-{{ (o.gross - o.net)|won }}</span></li>{% endif %}<li><span>부가가치세</span><span>{{ o.vat()|won }}</span></li><li class="sum"><strong>합계</strong><strong>{{ o.total()|won }}</strong></li></ul>{% if o.left_rooms <= 0 %}<p class="note warn spaced">고른 기간에 빈 객실이 없습니다. 날짜를 바꿔 주세요.</p>{% else if o.left_rooms <= 5 %}<p class="spaced"><span class="tag warn">{{ o.left_rooms }}실 남음</span></p>{% endif %}{% else %}<p class="note warn spaced">고른 기간이나 인원으로는 예약할 수 없습니다.</p>{% endif %}</div>
+<label class="pick top"><input type="checkbox" name="agree" value="Y" required> <span>도착 하루 전까지는 무료로 취소합니다. 그 뒤에 취소하거나 오지 않으면 첫날 객실료의 절반을 냅니다.</span></label>
+<button class="btn wide">{% if ui.customer.is_some() %}예약하기{% else %}로그인하고 예약하기{% endif %}</button>
+<p class="hint">결제는 호텔에서 합니다. 체험용 사이트라 실제로 예약되지 않습니다.</p></form></aside></div>
+{% endblock %}

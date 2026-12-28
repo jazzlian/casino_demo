@@ -1,0 +1,8 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close/{{ p.property_code }}">{{ p.property_name }} 마감 순서로</a><h1>마감 차이</h1><p>예상과 센 금액이 다른 자리입니다. {{ limit|won }} 이상이면 사유를 저장할 때 서베일런스에 계수 영상 확인을 맡깁니다.</p></div>
+{% if list.is_empty() %}<div class="empty"><p>예상과 실제가 모두 같습니다.</p></div>{% endif %}
+<div class="stack">{% for v in list %}<div class="panel"><h2>{{ v.unit }} <span class="muted small">{{ v.type_name }}</span></h2>
+<dl class="facts"><div><dt>예상</dt><dd class="num">{{ v.expected|won }}</dd></div><div><dt>실제</dt><dd class="num">{{ v.actual|won }}</dd></div><div><dt>차이</dt><dd class="num"><strong>{{ v.diff|won }}</strong></dd></div><div><dt>상태</dt><dd>{{ v.status_name }}</dd></div>{% if let Some(r) = v.reason_name %}<div class="full"><dt>사유</dt><dd>{{ r }}. {{ v.note.as_deref().unwrap_or("") }}</dd></div>{% endif %}</dl>
+{% if may_explain && v.reason.is_none() %}<form method="post" action="/staff/casino-close/{{ p.property_code }}/variances/{{ v.variance_id }}" class="stack-sm"><label for="reason{{ v.variance_id }}">사유</label><select id="reason{{ v.variance_id }}" name="reason" required><option value="">고르세요</option>{% for o in reasons %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select><label for="note{{ v.variance_id }}">설명</label><textarea id="note{{ v.variance_id }}" name="note" maxlength="500" placeholder="재계수 결과, 의심 가는 원인" required></textarea><button class="btn">사유 저장</button></form>{% endif %}</div>{% endfor %}</div>
+{% endblock %}

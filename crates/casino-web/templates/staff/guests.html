@@ -1,0 +1,8 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><h1>고객 조회</h1><p>고객 정보를 열면 누가 언제 왜 봤는지 접근기록에 남습니다.</p></div>
+<form action="/staff/guests" method="get" class="filters"><label class="visually-hidden" for="q">고객 찾기</label><input type="search" id="q" name="q" value="{{ query }}" placeholder="고객번호, 여권번호, 이름"><button class="btn">찾기</button></form>
+{% if let Some(grid) = found %}<section class="mb">{% include "grid.html" %}</section>{% endif %}
+<section>{% let grid = leaving %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section>{% let grid = segments %}{% include "grid.html" %}</section><section>{% let grid = exclusions %}{% include "grid.html" %}</section></div>
+{% endblock %}

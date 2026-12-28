@@ -1,0 +1,11 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>인사</h1></div>
+{% call m::tabs(tabs, "/staff/hr?p=") %}{% endcall %}
+<section><h2>결재를 기다리는 휴가</h2>{% if leaves.is_empty() %}<div class="empty"><p>기다리는 휴가가 없습니다.</p></div>{% else %}<div class="scroll"><table><thead><tr><th scope="col">이름</th><th scope="col">부서</th><th scope="col">종류</th><th scope="col">기간</th><th scope="col" class="num">같은 부서 휴가</th><th scope="col"></th></tr></thead><tbody>{% for l in leaves %}<tr><th scope="row">{{ l.name }}</th><td>{{ l.dept }}</td><td>{{ l.kind }}</td><td class="nowrap">{{ l.start|date }} ~ {{ l.end|date }}</td><td class="num">{{ l.same_day }}명</td><td class="num"><form method="post" action="/staff/hr/leaves/{{ l.leave_id }}" class="inline end"><button class="btn small" name="decision" value="approve">승인</button><button class="btn small quiet" name="decision" value="reject">반려</button></form></td></tr>{% endfor %}</tbody></table></div>{% endif %}</section>
+<section>{% let grid = over %}{% include "grid.html" %}</section>
+<div class="halves spaced"><section>{% let grid = people %}{% include "grid.html" %}</section><section>{% let grid = shifts %}{% include "grid.html" %}</section></div>
+<section>{% let grid = wage %}{% include "grid.html" %}</section>
+<section>{% let grid = payroll %}{% include "grid.html" %}</section>
+<section>{% let grid = training %}{% include "grid.html" %}</section>
+{% endblock %}

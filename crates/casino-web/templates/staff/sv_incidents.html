@@ -1,0 +1,8 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>사건</h1></div>{% let here = "incidents" %}{% include "staff/sv_menu.html" %}
+{% call m::tabs(tabs, "/staff/surveillance/incidents?p=") %}{% endcall %}
+<details class="fold"><summary>직접 찾은 일을 사건으로 등록</summary><form class="panel narrow" method="post" action="/staff/surveillance/incidents"><input type="hidden" name="p" value="{{ property }}"><label for="incident_type">종류</label>{% call m::select("incident_type", kinds) %}{% endcall %}<label for="severity">중요도</label>{% call m::select("severity", severities) %}{% endcall %}<label for="occurred_at">발생 시각</label><input type="datetime-local" id="occurred_at" name="occurred_at" value="{{ now }}" required><label for="loss">손실 금액(알면)</label><input type="text" id="loss" name="loss" inputmode="numeric"><label for="summary">내용</label><textarea id="summary" name="summary" maxlength="1000" required></textarea><button class="btn">사건 등록</button></form></details>
+<section>{% include "grid.html" %}{% include "staff/pager.html" %}</section>
+<section>{% let grid = summary %}{% include "grid.html" %}</section>
+{% endblock %}

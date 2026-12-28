@@ -1,0 +1,151 @@
+# 클라우드브로리조트를 컨테이너로 띄우고 시험한다. 자세한 설명은 docker/README.md
+#
+#   docker compose up -d --build     이미지 빌드, 데이터 구축(처음 한 번), 사이트 시작
+#   docker compose run --rm test     통합 시험. 일회용 데이터베이스를 따로 쓴다
+#   docker compose down              끄기. 데이터는 남는다
+#   docker compose down -v           데이터까지 지우고 처음 상태로
+#
+# 고객 화면 http://127.0.0.1:8080/    직원 화면 http://127.0.0.1:8080/staff
+
+x-pg-client: &pg-client
+  PGHOST: db
+  PGUSER: postgres
+  PGPASSWORD: ${CASINO_DB_PASSWORD:-casino}
+  PGDATABASE: casino
+  # 여권번호를 잠그는 열쇠. 데이터를 만들 때와 사이트가 같아야 한다. 비워 두면 체험용 열쇠를 쓴다
+  CASINO_ID_KEY: ${CASINO_ID_KEY:-}
+  TZ: Asia/Seoul
+
+x-pg-server: &pg-server
+  image: postgres:${CASINO_PG_VERSION:-18}-trixie
+  environment:
+    POSTGRES_PASSWORD: ${CASINO_DB_PASSWORD:-casino}
+    # 기본 위치가 17 이하와 18 이상에서 다르므로 하나로 맞춘다
+    PGDATA: /var/lib/postgresql/pgdata
+    TZ: Asia/Seoul
+  # 도커 기본값 64MB 로는 큰 병렬 쿼리가 공유 메모리 부족으로 실패할 수 있다
+  shm_size: 1gb
+  healthcheck:
+    # 처음 초기화하는 동안에는 TCP 가 닫혀 있다. -h 를 붙여야 초기화가 끝난 뒤에 정상으로 본다
+    test: [CMD, pg_isready, -q, -h, 127.0.0.1, -U, postgres]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 60s
+    start_interval: 1s
+
+# 사이트와 모의 서버는 파일을 쓸 일이 없다. 읽기 전용으로, 관리자 권한 없이 돌린다
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-build: &build
+  context: .
+  args:
+    # 코드를 고치면서 볼 때는 dev. 다시 빌드하는 시간이 훨씬 짧다
+    PROFILE: ${CASINO_PROFILE:-release}
+
+services:
+  db:
+    <<: *pg-server
+    # 데이터를 구축할 때 체크포인트가 너무 자주 돌지 않게 한다
+    command: [-cmax_wal_size=4GB]
+    volumes:
+      - db-data:/var/lib/postgresql
+    ports:
+      - 127.0.0.1:${CASINO_DB_PORT:-15432}:5432
+    stop_grace_period: 1m
+
+  # 데이터가 없을 때만 구축하고 끝나는 컨테이너
+  seed:
+    # pull_policy: 같은 이름을 Docker Hub 에서 찾지 않고 여기서 빌드한 이미지만 쓴다
+    image: casino-seed
+    pull_policy: never
+    build:
+      <<: *build
+      target: seed
+    environment:
+      <<: *pg-client
+      CASINO_SCALE: ${CASINO_SCALE:-0.1}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: casino
+    pull_policy: never
+    build:
+      <<: *build
+      target: runtime
+    environment:
+      <<: *pg-client
+      # 아래 ports 가 이 컴퓨터에서만 열리게 되어 있어 체험 로그인을 켠다
+      CASINO_DEMO_LOGIN: ${CASINO_DEMO_LOGIN:-true}
+      # 외부 전문을 옆 컨테이너의 모의 서버로 보낸다
+      CASINO_PARTNER_URL: http://partner:9090
+    ports:
+      - 127.0.0.1:${CASINO_WEB_PORT:-8080}:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+      partner:
+        condition: service_healthy
+    <<: *locked
+    develop:
+      watch:
+        - action: rebuild
+          path: crates
+
+  # 금융정보분석원, 감독기관, 카드사, 머신 관제, 환율, 여행사를 흉내 내는 서버. 실제 기관에는 아무것도 보내지 않는다.
+  # 이 컨테이너를 멈추면(docker compose stop partner) 전문이 쌓였다가 다시 켠 뒤 나가는 것을 볼 수 있다
+  partner:
+    image: casino
+    pull_policy: never
+    build:
+      <<: *build
+      target: runtime
+    command: [partner]
+    environment:
+      TZ: Asia/Seoul
+    healthcheck:
+      test: [CMD, healthcheck, "9090"]
+    <<: *locked
+
+  # ---- 통합 시험. docker compose run --rm test 를 실행할 때만 뜬다 ----
+  test:
+    profiles: [test]
+    image: casino-test
+    pull_policy: never
+    build:
+      context: .
+      target: toolchain
+    entrypoint: [bash, docker/test.sh]
+    environment:
+      <<: *pg-client
+      PGHOST: test-db
+      CASINO_TEST_DB: casino_test
+      CARGO_TARGET_DIR: /cache/target
+    volumes:
+      - .:/src:ro
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-target:/cache/target
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  test-db:
+    <<: *pg-server
+    profiles: [test]
+    # 메모리에만 두고 디스크 쓰기를 기다리지 않는다. 컨테이너를 끄면 사라진다
+    command: [-cfsync=off, -cfull_page_writes=off, -cmax_wal_size=256MB]
+    tmpfs: [/var/lib/postgresql]
+
+volumes:
+  db-data:
+    # PostgreSQL 버전마다 데이터를 따로 둔다
+    name: ${COMPOSE_PROJECT_NAME}_db-data-pg${CASINO_PG_VERSION:-18}
+  cargo-registry:
+  cargo-target:

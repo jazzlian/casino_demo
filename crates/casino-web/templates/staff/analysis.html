@@ -1,0 +1,12 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>분석</h1><p>영업일 마감 때 쌓은 DW를 봅니다. 오늘 영업은 마감한 뒤에 들어옵니다.</p></div>
+{% call m::tabs(tabs, "/staff/analysis?p=") %}{% endcall %}
+<section><figure><figcaption><h2>월별 매출</h2><p class="small muted">지난 12개월. 이번 달은 어제까지입니다.</p></figcaption>{% let chart = monthly %}{% include "staff/chart.html" %}</figure></section>
+<section><figure><figcaption><h2>하루 카지노 매출</h2><p class="small muted">최근 45일. 주황색은 고객이 더 많이 딴 날입니다.</p></figcaption>{% let chart = daily %}{% include "staff/chart.html" %}</figure></section>
+<section>{% let grid = targets %}{% include "grid.html" %}</section>
+<section class="halves"><figure><figcaption><h2>국적별 입장</h2><p class="small muted">최근 90일</p></figcaption>{% let chart = nations %}{% include "staff/chart.html" %}</figure><figure><figcaption><h2>시간대별 입장</h2><p class="small muted">최근 30일, 오전 6시부터</p></figcaption>{% let chart = hours %}{% include "staff/chart.html" %}</figure></section>
+<section>{% let grid = games %}{% include "grid.html" %}</section>
+<section>{% let grid = luck %}{% include "grid.html" %}<p class="hint spaced">이론매출은 게임마다 정해진 하우스 엣지로 계산합니다. 한 달은 운에 흔들리지만 길게 보면 100%에 가까워집니다.</p></section>
+<section>{% let grid = quality %}{% include "grid.html" %}</section>
+{% endblock %}

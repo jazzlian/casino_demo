@@ -1,0 +1,7 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>개인정보 접근기록</h1><p>직원이 고객 정보나 고객이 찍힌 영상을 볼 때마다 남습니다. 이 기록은 누구도 고치거나 지울 수 없습니다.</p></div>
+<form action="/staff/access-log" method="get" class="filters"><label for="from">시작일</label><input type="date" id="from" name="from" value="{{ from|iso }}"><span class="muted small">부터 31일</span><label class="visually-hidden" for="user">사번</label><input type="search" id="user" name="user" value="{{ user }}" placeholder="사번(U00001)"><label class="visually-hidden" for="kind">유형</label>{% call m::select("kind", kind) %}{% endcall %}<button class="btn">보기</button></form>
+<div class="halves spaced"><section>{% let grid = many %}{% include "grid.html" %}</section><section>{% let grid = night %}{% include "grid.html" %}</section></div>
+<section>{% let grid = list %}{% include "grid.html" %}{% include "staff/pager.html" %}</section>
+{% endblock %}

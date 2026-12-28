@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="page-head"><h1>식음·시설</h1><p>지금은 {{ now }}입니다. 세로줄이 지금이고, 흰 띠가 문을 여는 시간입니다.</p></div>
+{% for s in sites %}<section><h2>{{ s.name }}</h2><ul class="spots">{% for x in s.spots %}<li><div><h3>{{ x.row.name }}</h3><p class="spec">{{ x.kind }}{% if let Some(n) = x.capacity %}, {{ n }}명{% endif %}</p></div><p>{{ x.description }}</p><div class="spot-time">{% if x.timed %}{{ x.row.svg|safe }}<span class="inline"><span class="nowrap">{{ x.row.hours }}</span>{% if x.row.open %}<span class="tag good">영업 중</span>{% else %}<span class="tag off">문 닫음</span>{% endif %}</span>{% else %}<span class="muted">행사가 있는 날에 엽니다</span>{% endif %}</div></li>{% endfor %}</ul></section>{% endfor %}
+{% endblock %}

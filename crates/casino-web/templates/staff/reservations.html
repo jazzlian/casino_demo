@@ -1,0 +1,7 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/hotel?p={{ property }}">객실 현황으로</a><h1>예약 조회</h1></div>
+{% call m::tabs(tabs, "/staff/hotel/reservations?p=") %}{% endcall %}
+<form action="/staff/hotel/reservations" method="get" class="filters"><input type="hidden" name="p" value="{{ property }}"><label class="visually-hidden" for="status">상태</label>{% call m::select("status", status) %}{% endcall %}<label class="visually-hidden" for="q">찾는 말</label><input type="search" id="q" name="q" value="{{ query }}" placeholder="예약번호, 고객번호, 이름"><button class="btn">보기</button></form>
+{% include "grid.html" %}{% include "staff/pager.html" %}
+{% endblock %}

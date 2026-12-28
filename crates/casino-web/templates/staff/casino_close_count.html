@@ -1,0 +1,11 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/casino-close/{{ p.property_code }}">{{ p.property_name }} 마감 순서로</a><h1>{{ title }}</h1><p>{% if kind == "tables" %}카운트룸 문을 잠그고 녹화를 확인한 뒤 드롭박스를 하나씩 엽니다.{% else %}머신에서 뺀 현금함을 하나씩 열어 셉니다. 머신이 미터로 보낸 금액은 저장한 뒤에 견주어 보여 줍니다.{% endif %}</p></div>
+<form method="post" action="/staff/casino-close/{{ p.property_code }}/count/{{ kind }}">
+<div class="form"><div class="field"><label for="counter">계산</label><div class="value">{% call m::select("counter", counters) %}{% endcall %}</div></div><div class="field"><label for="recorder">집계표 작성</label><div class="value">{% call m::select("recorder", recorders) %}{% endcall %}</div></div><div class="field"><label for="supervisor">감독</label><div class="value">{% call m::select("supervisor", supervisors) %}{% endcall %}</div></div><div class="field"><label for="key">분리 열쇠</label><div class="value">{% call m::select("key", keys) %}{% endcall %}<p class="hint">네 사람이 모두 달라야 저장됩니다. 최소 세 사람이 카운트룸에서 함께 세어야 합니다(카지노업 영업준칙).</p></div></div></div>
+<section><h2>센 금액</h2>{% if boxes.is_empty() %}<div class="empty"><p>오늘 현금이 들어온 {% if kind == "tables" %}테이블{% else %}머신{% endif %}이 없습니다. 그대로 저장하면 0원으로 마감합니다.</p></div>{% else %}
+<table class="tray" data-tray="0"><thead><tr><th scope="col">{% if kind == "tables" %}테이블{% else %}머신{% endif %}</th><th scope="col" class="num">센 금액(원)</th></tr></thead><tbody>
+{% for b in boxes %}<tr><th scope="row"><label for="c_{{ b.id }}">{{ b.unit_no }}</label></th><td class="num"><input class="amount" type="number" id="c_{{ b.id }}" name="c_{{ b.id }}" min="0" step="1000" value="{{ self.value(b) }}" data-face="1" required></td></tr>{% endfor %}
+<tr class="total"><th scope="row">합계</th><td class="num" data-total></td></tr></tbody></table>{% endif %}</section>
+<div class="actions"><button class="btn">집계표 저장</button><a class="btn quiet" href="?sample=1">모의 값 채우기</a></div></form>
+{% endblock %}

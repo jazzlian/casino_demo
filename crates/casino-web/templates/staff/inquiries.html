@@ -1,0 +1,6 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>1:1 문의</h1></div>
+<form action="/staff/inquiries" method="get" class="filters"><label class="visually-hidden" for="status">상태</label>{% call m::select("status", status) %}{% endcall %}<button class="btn">보기</button></form>
+{% include "grid.html" %}{% include "staff/pager.html" %}
+{% endblock %}

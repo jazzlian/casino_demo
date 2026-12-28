@@ -1,0 +1,18 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/night-audit">야간감사로</a><h1>{{ a.property_name }} 야간감사</h1><p>{{ a.business_date|date_ko }} 영업분입니다.</p></div>
+{% if a.done() %}<p class="note">이미 마친 감사입니다. <a href="/staff/night-audit/{{ a.property_code }}/{{ a.business_date|iso }}">일일 영업보고 보기</a></p>{% else %}
+<ol class="steps">
+<li class="{% if a.started() %}done{% else %}now{% endif %}"><strong>감사 시작</strong><p>{% if a.started() %}{{ a.started_at|time_opt }}에 시작했습니다. 남은 도착과 출발을 정리했습니다.{% else %}데모 데이터는 오후 3시까지의 영업만 들어 있습니다. 누르면 저녁 시간의 퇴실, 입실, 식음·부대시설 매출을 만듭니다.{% endif %}</p>{% if !a.started() && may_run %}<form class="do" method="post" action="/staff/night-audit/{{ a.property_code }}/start"><button class="btn small">감사 시작</button></form>{% endif %}</li>
+<li class="{% if a.started() && !f.blocked() %}done{% else if a.started() %}now{% endif %}"><strong>사전 점검</strong><p>아래 점검표에 '확인 필요'가 없어야 다음으로 넘어갑니다.</p></li>
+<li class="{% if a.started() && !f.blocked() %}now{% endif %}"><strong>감사 실행</strong><p>노쇼 {{ f.arrivals }}건을 처리하고, 투숙 {{ f.will_post }}실에 객실료 {{ f.will_amount|won }}을 올린 뒤, 미결잔액을 다음 날로 넘깁니다.</p>{% if a.started() && !f.blocked() && may_run %}<form class="do" method="post" action="/staff/night-audit/{{ a.property_code }}/finish"><button class="btn small" data-confirm="감사를 실행할까요? 끝낸 뒤에는 오늘 고객계정에 더 올릴 수 없습니다.">감사 실행</button></form>{% endif %}</li></ol>{% endif %}
+<section><h2>점검표</h2><div class="scroll"><table><thead><tr><th scope="col">점검</th><th scope="col">결과</th><th scope="col">설명</th></tr></thead><tbody>
+<tr><th scope="row">출발 예정인데 남아 있는 손님</th><td>{% if f.departures == 0 %}<span class="tag good">없음</span>{% else %}<span class="tag {% if a.started() %}bad{% else %}warn{% endif %}">{{ f.departures }}건</span>{% endif %}</td><td>퇴실 처리하거나 예약을 늘려야 합니다. 그대로 두면 하룻밤 객실료가 더 오릅니다.</td></tr>
+<tr><th scope="row">객실 상태와 투숙 기록</th><td>{% if f.wrong_rooms == 0 %}<span class="tag good">같음</span>{% else %}<span class="tag bad">{{ f.wrong_rooms }}실 다름</span>{% endif %}</td><td>현황판의 투숙 객실과 실제 투숙 기록이 같아야 합니다.</td></tr>
+<tr><th scope="row">부대업장 객실후불 전표</th><td>{% if f.pos_gap == 0 %}<span class="tag good">같음</span>{% else %}<span class="tag bad">{{ f.pos_gap|won }} 다름</span>{% endif %}</td><td>식당과 스파에서 객실로 단 금액이 고객계정에 모두 올랐는지 봅니다.</td></tr>
+<tr><th scope="row">요금이 없는 투숙</th><td>{% if f.no_rate == 0 %}<span class="tag good">없음</span>{% else %}<span class="tag bad">{{ f.no_rate }}실</span>{% endif %}</td><td>오늘 밤 요금표가 비어 있으면 객실료를 올릴 수 없습니다.</td></tr>
+<tr><th scope="row">아직 오지 않은 예약</th><td>{% if f.arrivals == 0 %}<span class="tag good">없음</span>{% else %}<span class="tag warn">{{ f.arrivals }}건</span>{% endif %}</td><td>감사를 실행하면 노쇼로 바꾸고 첫날 객실료의 절반을 등록 카드에서 받습니다. 콤프 예약은 받지 않습니다.</td></tr>
+<tr><th scope="row">정비하지 않은 객실</th><td>{% if f.dirty == 0 %}<span class="tag good">없음</span>{% else %}<span class="tag off">{{ f.dirty }}실</span>{% endif %}</td><td>감사를 막지는 않습니다. 내일 도착 전까지 끝내면 됩니다.</td></tr>
+<tr><th scope="row">투숙객 미결잔액</th><td class="nowrap">{{ f.open_balance|won }}</td><td>전일 {{ a.opening|won }}에서 오늘 청구와 결제를 더하고 뺀 금액입니다.</td></tr></tbody></table></div></section>
+<section>{% let grid = late %}{% include "grid.html" %}</section>
+{% endblock %}

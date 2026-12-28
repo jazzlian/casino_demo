@@ -1,0 +1,64 @@
+name: cloudbro-resort
+
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: cbr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env.example 을 .env 로 복사하세요}
+      TZ: Asia/Seoul
+    command: ["postgres", "-c", "max_wal_size=2GB", "-c", "timezone=Asia/Seoul"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${CBR_DB_PORT:-5433}:5432"   # DBeaver 등에서 접속할 때 사용
+    healthcheck:
+      # 첫 기동의 임시 서버는 TCP 를 열지 않으므로 -h 로 최종 서버만 확인한다
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d cbr"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+  # 스키마 생성 → 샘플데이터 생성 → DW 적재. 끝나면 종료한다(데이터가 있으면 건너뜀).
+  init:
+    build: .
+    image: cloudbro-resort:demo
+    command: ["init"]
+    environment:
+      CBR_ADMIN_DATABASE_URL: postgres://postgres@db:5432/cbr
+      CBR_ADMIN_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      CBR_APP_DB_PASSWORD: ${CBR_APP_DB_PASSWORD:?.env 에 CBR_APP_DB_PASSWORD 가 필요합니다}
+      CBR_ID_SECRET: ${CBR_ID_SECRET:?.env 에 CBR_ID_SECRET 이 필요합니다}
+      CBR_DEMO_PASSWORD: ${CBR_DEMO_PASSWORD:?.env 에 CBR_DEMO_PASSWORD 가 필요합니다}
+      CBR_ASOF: ${CBR_ASOF:-2026-12-26}
+      CBR_SEED: ${CBR_SEED:-20260101}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: cloudbro-resort:demo
+    command: ["serve"]
+    environment:
+      CBR_DATABASE_URL: postgres://cbr_app@db:5432/cbr
+      CBR_APP_DB_PASSWORD: ${CBR_APP_DB_PASSWORD}
+      CBR_ID_SECRET: ${CBR_ID_SECRET}
+      CBR_DEMO_MODE: "true"
+    ports:
+      - "127.0.0.1:${CBR_HTTP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/cbr", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  pgdata:

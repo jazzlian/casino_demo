@@ -1,0 +1,11 @@
+{% extends "staff/layout.html" %}{% import "macros.html" as m %}
+{% block body %}
+<div class="page-head"><h1>입장 확인</h1><p>카지노에는 외국인과 해외이주자만, 19세부터 들어갑니다. 신분증을 받아 고객을 찾고, 판정을 확인한 뒤 입장시킵니다.</p></div>
+{% call m::tabs(tabs, "/staff/admission?p=") %}{% endcall %}
+<form action="/staff/admission" method="get" class="filters"><input type="hidden" name="p" value="{{ property }}"><label class="visually-hidden" for="q">고객 찾기</label><input type="search" id="q" name="q" value="{{ query }}" placeholder="여권번호, 고객번호, 영문 이름" autofocus><button class="btn">찾기</button><a class="btn quiet" href="/staff/admission/new?p={{ property }}">처음 온 고객 등록</a></form>
+{% if let Some(grid) = found %}<section class="mb">{% include "grid.html" %}</section>{% endif %}
+<dl class="figures"><div><dt>지금 안에 있는 고객</dt><dd>{{ inside|num }}명</dd></div><div><dt>오늘 입장</dt><dd>{{ admitted|num }}명</dd></div><div><dt>오늘 거절</dt><dd>{{ denied|num }}명</dd></div></dl>
+<section class="review"><div><h2>오늘 기록</h2>{% let grid = recent %}{% include "grid.html" %}</div>
+<aside><form class="panel" method="post" action="/staff/admission/turn-away"><h2>신분증 없이 돌려보낸 사람</h2><p class="small muted">고객 정보를 만들지 않고 거절 사유만 남깁니다.</p><input type="hidden" name="p" value="{{ property }}">
+<label for="reason">거절 사유</label>{% call m::select("reason", reasons) %}{% endcall %}<label for="country">국적(알면)</label><select name="country" id="country"><option value="">모름</option>{% for o in countries %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select><button class="btn quiet">거절 기록</button></form></aside></section>
+{% endblock %}

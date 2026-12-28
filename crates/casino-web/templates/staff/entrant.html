@@ -1,0 +1,10 @@
+{% extends "staff/layout.html" %}
+{% block body %}
+<div class="page-head"><a class="crumb" href="/staff/admission?p={{ property }}">입장 확인으로</a><h1>{{ e.customer_name }}</h1></div>
+<div class="review"><div class="stack">
+{% if let Some(d) = verdict.deny %}<p class="note bad" role="alert"><strong>들어갈 수 없습니다.</strong> {{ d.1 }}</p>{% else %}<p class="note"><strong>들어갈 수 있습니다.</strong> 신분증 사진과 얼굴이 같은지 확인해 주세요.</p>{% endif %}
+{% for text in verdict.cautions %}<p class="note warn">{{ text }}</p>{% endfor %}
+<dl class="facts"><div><dt>고객번호</dt><dd>{{ e.customer_no }}</dd></div><div><dt>국적</dt><dd>{{ e.country_name }}{% if e.resident_type == "02" %} (해외이주자){% endif %}</dd></div><div><dt>생년월일</dt><dd>{{ e.birth_date|date_opt }}</dd></div><div><dt>등급</dt><dd>{{ e.tier_name.as_deref().unwrap_or("–") }}</dd></div><div><dt>신분증 번호</dt><dd>{{ e.document_masked.as_deref().unwrap_or("등록 안 됨") }}</dd></div><div><dt>신분증 유효기간</dt><dd>{{ e.document_expiry|date_opt }}</dd></div></dl></div>
+<aside><form class="panel" method="post" action="/staff/admission/{{ e.customer_id }}"><h2>{{ property_name }} 카지노</h2><input type="hidden" name="p" value="{{ property }}">
+{% if verdict.deny.is_some() %}<p class="small">거절을 기록하면 오늘 입장 기록에 사유와 함께 남습니다.{% if watched %} 서베일런스에도 바로 알립니다.{% endif %}</p><button class="btn danger">거절 기록</button>{% else %}<p class="small">입장시키면 케이지 거래와 게임 기록이 이 방문에 이어집니다.</p><button class="btn">입장</button>{% endif %}</form></aside></div>
+{% endblock %}

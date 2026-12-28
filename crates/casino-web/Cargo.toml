@@ -1,0 +1,33 @@
+[package]
+name = "casino-web"
+description = "클라우드브로리조트 사이트 (고객 화면 + 직원 업무화면)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+casino-vault.workspace = true
+anyhow.workspace = true
+argon2 = "0.6"
+askama = { version = "0.16", default-features = false, features = ["derive", "std", "config"] }
+axum = { version = "0.8", features = ["form", "query", "json"] }
+chrono.workspace = true
+deadpool-postgres = "0.15"
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+getrandom = "0.4"
+http-body-util = "0.1"
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+sha2 = "0.11"
+tokio.workspace = true
+tokio-postgres.workspace = true
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["compression-gzip", "limit", "trace", "set-header"] }
+tracing = "0.1"
+
+[dev-dependencies]
+casino-build.workspace = true
+# 시험 중에 난 서버 오류의 원인을 보여 준다
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }

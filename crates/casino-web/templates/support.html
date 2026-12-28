@@ -1,0 +1,6 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="page-head"><h1>고객센터</h1><p>찾는 답이 없으면 <a href="/my/inquiries">1:1 문의</a>로 남겨 주세요.</p></div>
+{% for t in topics %}<section><h2>{{ t.name }}</h2><div class="faq">{% for f in t.list %}<details><summary>{{ f.question }}</summary><div>{{ f.answer }}</div></details>{% endfor %}</div></section>{% endfor %}
+<section id="notices"><h2>공지사항</h2><ul class="linked">{% for n in notices %}<li><a href="/notices/{{ n.notice_id }}"><span>{{ n.title }}</span><span class="side">{% if n.pinned %}고정, {% endif %}{{ n.published|date }}</span></a></li>{% endfor %}</ul></section>
+{% endblock %}
